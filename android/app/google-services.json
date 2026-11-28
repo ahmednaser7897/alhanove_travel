@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "230252259696",
+    "project_id": "hala-car-7ac41",
+    "storage_bucket": "hala-car-7ac41.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230252259696:android:4b4c12c609ce36813b47b5",
+        "android_client_info": {
+          "package_name": "com.qubed.alhanoveTravel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJnRWDQ5o52-qfqColqN9Lk7WgL8I9zqo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
