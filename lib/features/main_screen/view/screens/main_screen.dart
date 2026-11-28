@@ -40,7 +40,9 @@ class _MainScreenState extends State<MainScreen> {
                 child: Scaffold(
                   body: Column(
                     children: [
-                      Padding(
+                      // Home draws its own header over its photo background.
+                      if (cubit.index != 0)
+                        Padding( 
                         padding: EdgeInsets.only(
                           top: MediaQuery.of(context).padding.top,
                         ),

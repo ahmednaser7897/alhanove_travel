@@ -26,6 +26,7 @@ import '../features/main_screen/view/screens/main_screen.dart';
 
 
 import '../features/more/view/screens/more_screen.dart';
+import '../features/home/view/screens/prayer_times_screen.dart';
 
 
 class Routes {
@@ -41,6 +42,7 @@ class Routes {
   static const String carDetails = "/carDetails";
   static const String packagesDetails = "/packagesDetails";
   static const String notification = "/notification";
+  static const String prayerTimes = "/prayerTimes";
 
   static const String more = "/more";
   static const String profile = "/more/profile";
@@ -95,6 +97,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
       case Routes.notification:
         return MaterialPageRoute(builder: (_) => const NotificationsScreen());
+      case Routes.prayerTimes:
+        return MaterialPageRoute(builder: (_) => const PrayerTimesScreen());
       default:
         return unDefinedRoute();
     }

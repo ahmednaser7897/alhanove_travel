@@ -1,84 +1,149 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:alhanove_travel/core/app_sized_box.dart';
-import 'package:alhanove_travel/core/di/di.dart';
-import 'package:alhanove_travel/features/componnents/search_bar.dart';
-import 'package:alhanove_travel/features/home/controller/home_screen_cubit.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../core/app_assets.dart';
+import '../../../../core/app_colors.dart';
+import '../../../../core/app_router.dart';
+import '../../../../core/extensions.dart';
+import '../../../componnents/app_asset_image.dart';
+import '../../data/models/home_program_model.dart';
+import '../widgets/home_greeting_header.dart';
+import '../widgets/program_banner_tile.dart';
+import '../widgets/program_card.dart';
+import '../widgets/rituals_card.dart';
+import '../widgets/section_header.dart';
+import '../widgets/services_bento.dart';
 
-class HomeScreen extends StatefulWidget {
+/// Figma: AR - Home – Registered User with Trip.
+/// Photo header, rituals card, services bento, program banners and program lists.
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  Widget build(BuildContext context) {
+    final double topInset = MediaQuery.paddingOf(context).top;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: ColoredBox(
+        color: AppColors.homeBackground,
+        child: SingleChildScrollView(
+          child: Stack(
+            children: [
+              const _HeaderBackground(),
+              Padding(
+                padding: EdgeInsets.only(top: topInset + 4.5.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 5.5.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          HomeGreetingHeader(
+                            onNotificationsTap: () => Navigator.pushNamed(
+                              context,
+                              Routes.notification,
+                            ),
+                          ),
+                          SizedBox(height: 3.6.w),
+                          const RitualsCard(),
+                          SizedBox(height: 3.9.w),
+                          ServicesBento(
+                            onPrayerTap: () => Navigator.pushNamed(
+                              context,
+                              Routes.prayerTimes,
+                            ),
+                          ),
+                          SizedBox(height: 3.9.w),
+                          ProgramBannerTile(
+                            title: 'Hajj programs 1448'.tr(),
+                            image: AppAssets.launchMakkah,
+                            imageFit: BoxFit.fill,
+                          ),
+                          SizedBox(height: 2.7.w),
+                          ProgramBannerTile(
+                            title: 'Umrah programs · Ramadan 1448'.tr(),
+                            image: AppAssets.bannerUmrah,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 10.9.w),
+                    _ProgramsSection(
+                      title: 'Hajj programs 1448'.tr(),
+                      programs: HomeProgramModel.hajjPrograms,
+                    ),
+                    SizedBox(height: 3.9.w),
+                    _ProgramsSection(
+                      title: 'Umrah for your family in Ramadan'.tr(),
+                      programs: HomeProgramModel.umrahPrograms,
+                    ),
+                    SizedBox(height: 6.w),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  late final TextEditingController _searchController;
-
-  @override
-  void initState() {
-    super.initState();
-    _searchController = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
+/// Makkah sky photo that fades into the page background, plus the status bar scrim.
+class _HeaderBackground extends StatelessWidget {
+  const _HeaderBackground();
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<HomeScreenCubit>(),
-
-      child: Builder(
-        builder: (context) {
-          return RefreshIndicator(
-            onRefresh: () async {
-              HomeScreenCubit.get(context).getAllBrands();
-              HomeScreenCubit.get(context).getAllSliders();
-              HomeScreenCubit.get(context).getAllBodyShapes();
-            },
-            child: Scaffold(
-             
-              body: CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: AppSearchBar(
-                            controller: _searchController,
-                            readOnly: true,
-                            onTap: () {
-                              // Navigator.pushNamed(
-                              //   context,
-                              //   Routes.searchCarsScreen,
-                              // );
-                            },
-                            onTapIconButton: () {
-                              // Navigator.pushNamed(
-                              //   context,
-                              //   Routes.searchCarsScreen,
-                              // );
-                            },
-                          ),
-                        ),
-                     
-                        AppSizedBox.h3,
-                      ],
-                    ),
-                  ),
-                  
-                  SliverToBoxAdapter(child: AppSizedBox.h3),
-                ],
-              ),
+    return Stack(
+      children: [
+        AppAssetImage(
+          uri: AppAssets.homeHeaderBg,
+          width: 100.w,
+          height: 85.5.w,
+          fit: BoxFit.cover,
+        ),
+        Container(
+          width: 100.w,
+          height: 31.8.w,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                AppColors.black.withValues(alpha: 0.45),
+                AppColors.black.withValues(alpha: 0),
+              ],
             ),
-          );
-        },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ProgramsSection extends StatelessWidget {
+  const _ProgramsSection({required this.title, required this.programs});
+
+  final String title;
+  final List<HomeProgramModel> programs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 4.5.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionHeader(title: title),
+          for (final program in programs) ...[
+            SizedBox(height: 3.7.w),
+            ProgramCard(program: program),
+          ],
+        ],
       ),
     );
   }

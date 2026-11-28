@@ -23,6 +23,7 @@ import '../../data/storage/remote/dio_helper/dio_helper.dart' as _i832;
 import '../../features/auth/controller/login_cubit.dart' as _i925;
 import '../../features/auth/data/repository/auth_repository.dart' as _i104;
 import '../../features/home/controller/home_screen_cubit.dart' as _i298;
+import '../../features/home/controller/prayer_times_cubit.dart' as _i564;
 import '../../features/home/data/repository/home_repository.dart' as _i1047;
 import '../../features/main_screen/controller/main_screen_cubit.dart' as _i97;
 import '../../features/more/controller/more_cubit.dart' as _i767;
@@ -48,6 +49,7 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.factory<_i973.InternetConnectionChecker>(() => dIModule.connectionChecker);
   gh.factory<_i409.Key>(() => dIModule.getKey());
+  gh.factory<_i564.PrayerTimesCubit>(() => _i564.PrayerTimesCubit());
   gh.factory<_i97.MainScreenCubit>(() => _i97.MainScreenCubit());
   gh.factory<_i932.NetworkInfo>(
     () => _i932.NetworkInfoImpl(gh<_i973.InternetConnectionChecker>()),

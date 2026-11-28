@@ -67,6 +67,34 @@ class AppColors {
   static const Color goldBorder = Color(0xFFC9A86A);
   static const Color goldShadow = Color(0xFF78571F);
 
+  // home / prayer times (Figma: AR - Home, AR - Prayer Times)
+  static const Color homeBackground = Color(0xFFF2F0EA);
+  static const Color darkSurface = Color(0xFF0E1415);
+  static const Color accentRed = Color(0xFFC81F29);
+  static const Color ritualsScrimEnd = Color(0xFF6B0A12);
+  static const Color talbiyahGold = Color(0xFFE9C98B);
+  static const Color bannerScrim = Color(0xFF0D0A0A);
+  static const Color badgeGold = Color(0xFF7A5A1C);
+  static const Color offWhite = Color(0xFFF4F6F5);
+  static const Color goldRing = Color(0xFFE3C891);
+  static const Color goldLight = Color(0xFFF6E3B4);
+  static const Color goldMid = Color(0xFFE9CF95);
+  static const Color goldDeep = Color(0xFFC9A35A);
+  static const Color backButtonBorder = Color(0xFF2C3739);
+
+  static const LinearGradient calligraphyGoldGradient = LinearGradient(
+    colors: [goldLight, goldMid, goldDeep],
+    stops: [0, 0.45, 1],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const LinearGradient prayerProgressGradient = LinearGradient(
+    colors: [goldDeep, goldLight],
+    begin: AlignmentDirectional.centerEnd,
+    end: AlignmentDirectional.centerStart,
+  );
+
   static const LinearGradient splashGradient = LinearGradient(
     colors: [textMain, brandGradientMid, brandGradientEnd],
     begin: Alignment.topCenter,

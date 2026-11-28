@@ -2,9 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/app_colors.dart';
+import '../../core/app_colors.dart';
 
-/// Blurred red circle that lights the area behind the logo.
+/// Soft blurred red circle used to light up an area behind content.
 class LaunchGlow extends StatelessWidget {
   const LaunchGlow({
     super.key,

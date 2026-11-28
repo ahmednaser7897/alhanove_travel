@@ -15,6 +15,7 @@ class Constants {
   static const String gregorianDate = 'gregorianDate';
   static const String arFont = 'IBMPlexSansArabic';
   static const String enFont = 'Poppins';
+  static const String amiriFont = 'amiri';
   static const int splashDelay = 2;
   static const int sliderAnimationTime = 300;
 
