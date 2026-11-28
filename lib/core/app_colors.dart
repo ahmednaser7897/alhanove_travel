@@ -47,4 +47,41 @@ class AppColors {
   static const Color orange = Color(0xffFF7D53);
   static const Color blue = Color(0xff0087FF); // color with 80% opacity
   static const Color error = red; // red color
+
+  static const Color transparent = Colors.transparent;
+
+  // launch / onboarding (Figma: AR - Launch, AR - Onboarding)
+  static const Color splashGradient1 = Color(0xFF172022);
+  static const Color splashGradient2 = Color(0xFF3A0E12);
+  static const Color splashGradient3 = Color(0xFF8E0F16);
+  static const Color brandGradientMid = Color(0xFF3A0E12);
+  static const Color brandGradientEnd = Color(0xFF8E0F16);
+  static const Color photoScrimDark = Color(0xFF080A0D);
+  static const Color photoScrimRed = Color(0xFF4D080F);
+  static const Color ctaGradientEnd = Color(0xFFB3161F);
+  static const Color ctaGlow = Color(0xFFC8202A);
+  static const Color textSecondary = Color(0xFF56625F);
+  static const Color cardBorder = Color(0xFFE7E0D8);
+  static const Color goldTileStart = Color(0xFFFFFDF8);
+  static const Color goldTileEnd = Color(0xFFF2E4C8);
+  static const Color goldBorder = Color(0xFFC9A86A);
+  static const Color goldShadow = Color(0xFF78571F);
+
+  static const LinearGradient splashGradient = LinearGradient(
+    colors: [textMain, brandGradientMid, brandGradientEnd],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const LinearGradient ctaGradient = LinearGradient(
+    colors: [primaryLight, ctaGradientEnd],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const LinearGradient goldTileGradient = LinearGradient(
+    colors: [goldTileStart, goldTileEnd],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
 }

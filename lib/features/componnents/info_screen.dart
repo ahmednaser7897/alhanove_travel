@@ -56,7 +56,6 @@ class _InfoScreenState extends State<InfoScreen> {
             AppSizedBox.h3,
             CustomButton(
               text: widget.buttonText,
-              butcolor: AppColors.primary,
               txtcolor: AppColors.black,
               onTap: () {
                 widget.onTap();

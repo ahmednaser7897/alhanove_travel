@@ -14,6 +14,7 @@ class AppAssetImage extends StatelessWidget {
     this.cacheWidth,
     this.cacheHeight,
     this.filterQuality = FilterQuality.low,
+    this.alignment = Alignment.center,
   });
   final String uri;
   final double? height;
@@ -23,6 +24,7 @@ class AppAssetImage extends StatelessWidget {
   final int? cacheWidth;
   final int? cacheHeight;
   final FilterQuality filterQuality;
+  final AlignmentGeometry alignment;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,7 @@ class AppAssetImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit ?? BoxFit.cover,
+      alignment: alignment,
       color: color,
       cacheWidth: cacheWidth,
       cacheHeight: cacheHeight,

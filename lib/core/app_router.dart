@@ -9,7 +9,11 @@ import 'package:alhanove_travel/features/auth/view/screens/register_screen.dart'
 import 'package:alhanove_travel/features/more/view/screens/profile_screen.dart';
 
 
-import 'package:alhanove_travel/features/splash/splash_screen.dart';
+import 'package:alhanove_travel/features/splash/view/screens/launch_screen.dart';
+import 'package:alhanove_travel/features/splash/view/screens/onboarding_screen.dart';
+import 'package:alhanove_travel/features/splash/view/screens/splash_screen.dart';
+
+import 'helpers/fade_page_route.dart';
 
 import '../features/auth/controller/login_cubit.dart';
 import '../features/auth/view/screens/change_password_screen.dart';
@@ -26,6 +30,7 @@ import '../features/more/view/screens/more_screen.dart';
 
 class Routes {
   static const String splash = "/";
+  static const String launch = "/launch";
   static const String onBoarding = "/onBoarding";
   static const String mainScreen = "/MainScreen";
   static const String loginScreen = "/loginScreen";
@@ -48,6 +53,17 @@ class AppRouter {
     switch (settings.name) {
       case Routes.splash:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
+      case Routes.launch:
+        return FadePageRoute(
+          builder: (_) => const LaunchScreen(),
+          duration: const Duration(milliseconds: 500),
+          settings: settings,
+        );
+      case Routes.onBoarding:
+        return FadePageRoute(
+          builder: (_) => const OnboardingScreen(),
+          settings: settings,
+        );
 
       case Routes.mainScreen:
         return MaterialPageRoute(builder: (_) => const MainScreen());
