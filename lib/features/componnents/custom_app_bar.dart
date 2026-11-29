@@ -29,7 +29,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           5.w,
           MediaQuery.paddingOf(context).top +0.5.h,
           5.w,
-          0,
+          0.5.h,
         ),
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -52,7 +52,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.white.withValues(alpha: 0.18),
-                  border: Border.all(color: AppColors.backButtonBorder),
+                  border: Border.all(color: AppColors.goldSoft),
                 ),
                 // The arrow points right (back in Arabic); mirror it for LTR.
                 child: Transform.flip(
@@ -76,8 +76,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyle.title.copyWith(
                   color: AppColors.white,
-                  fontSize: 13.9.sp,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),

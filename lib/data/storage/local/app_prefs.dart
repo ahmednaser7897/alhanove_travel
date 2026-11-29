@@ -27,6 +27,7 @@ class AppPreferences {
   final String _userInfo = "_userInfo";
   final String _dateMethod = 'dateMethod';
   final String _userId = "user_id";
+  final String _doneRites = 'doneRites';
 
   final SharedPreferences _sharedPreferences;
 
@@ -46,6 +47,10 @@ class AppPreferences {
   Future<bool> remove(String key) async {
     return await _sharedPreferences.remove(key);
   }
+
+  /// Rituals guide steps marked as done, e.g. "0,1,2".
+  String get doneRites => _getData(_doneRites, '');
+  set doneRites(String value) => _putData(_doneRites, value);
 
   String get firebaseToken => _getData(_firebaseToken, '');
   set firebaseToken(String data) => _putData(_firebaseToken, data);

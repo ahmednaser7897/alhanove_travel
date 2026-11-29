@@ -72,6 +72,22 @@ class AppAssets {
   static const String calligraphyMaghrib = '${iconsPath}calligraphy_maghrib.svg';
   static const String calligraphyIsha = '${iconsPath}calligraphy_isha.svg';
 
+  // qibla / tasbeeh
+  static const String qiblaDial = '${imagesPath}qibla_dial.png';
+  static const String qiblaNeedle = '${imagesPath}qibla_needle.png';
+  static const String qiblaPointer = '${iconsPath}qibla_pointer.svg';
+  static const String mapPin = '${iconsPath}map_pin.svg';
+  static const String check = '${iconsPath}check.svg';
+  static const String tasbeehBeads = '${imagesPath}tasbeeh_beads.png';
+
+  // rituals guide
+  static const String roadMap = '${imagesPath}road_map.png';
+  static const String infoCircle = '${iconsPath}info_circle.svg';
+  static const String riteTarwiyah = '${imagesPath}rite_tarwiyah.jpg';
+  static const String riteMuzdalifah = '${imagesPath}rite_muzdalifah.jpg';
+  static const String riteNahr = '${imagesPath}rite_nahr.jpg';
+  static const String riteTashreeq = '${imagesPath}rite_tashreeq.jpg';
+
   /// example to how make assets aware of app brightness
   // static const String get homeHeaderBg =>
   //     MyApp.isDark ? '${imagesPath}updateprofile.png' : '${imagesPath}background2.png';

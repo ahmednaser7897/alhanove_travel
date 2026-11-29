@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/app_assets.dart';
 import '../../../../core/app_colors.dart';
+import '../../../../core/app_router.dart';
 import '../../../../core/constants.dart';
 import '../../../../core/extensions.dart';
 import '../../../../core/text_style.dart';
@@ -67,7 +68,10 @@ class RitualsCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _GlassChip(text: 'Rituals guide'.tr()),
+                  GestureDetector(
+                    onTap: () => Navigator.pushNamed(context, Routes.ritualsHub),
+                    child: _GlassChip(text: 'Rituals guide'.tr()),
+                  ),
                   const Spacer(),
                   Text(
                     'Labbaik Allahumma Labbaik'.tr(),
@@ -89,7 +93,11 @@ class RitualsCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 2.7.w),
-                  _LearnButton(onTap: onLearnTap),
+                  _LearnButton(
+                    onTap:
+                        onLearnTap ??
+                        () => Navigator.pushNamed(context, Routes.ritualsHub),
+                  ),
                 ],
               ),
             ),

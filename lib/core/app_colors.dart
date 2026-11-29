@@ -20,7 +20,7 @@ class AppColors {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
-   static Color borderColor = Colors.white.withValues(alpha: .05);
+  static Color borderColor = Colors.white.withValues(alpha: .05);
   static Color shadowColor = Colors.black.withValues(alpha: .4);
   static Color iconBorderColor = Colors.white.withValues(alpha: 0.08);
   static const Color darkGrey = Color(0xff6E6A7C);
@@ -81,6 +81,12 @@ class AppColors {
   static const Color goldMid = Color(0xFFE9CF95);
   static const Color goldDeep = Color(0xFFC9A35A);
   static const Color backButtonBorder = Color(0xFF2C3739);
+
+  // rituals guide (Figma: AR - Rituals Hub, AR - Rite)
+  static const Color progressCardStart = Color(0xFF1D2628);
+  static const Color goldSoft = Color(0xFFF0C97A);
+  static const Color noteIcon = Color(0xFF9A5D00);
+  static const Color bottomBarBackground = Color(0xFFF7F4F1);
 
   static const LinearGradient calligraphyGoldGradient = LinearGradient(
     colors: [goldLight, goldMid, goldDeep],

@@ -27,6 +27,11 @@ import '../features/main_screen/view/screens/main_screen.dart';
 
 import '../features/more/view/screens/more_screen.dart';
 import '../features/home/view/screens/prayer_times_screen.dart';
+import '../features/home/view/screens/qibla_screen.dart';
+import '../features/home/view/screens/rite_counter_screen.dart';
+import '../features/home/view/screens/rite_screen.dart';
+import '../features/home/view/screens/rituals_hub_screen.dart';
+import '../features/home/view/screens/tasbeeh_screen.dart';
 
 
 class Routes {
@@ -43,6 +48,11 @@ class Routes {
   static const String packagesDetails = "/packagesDetails";
   static const String notification = "/notification";
   static const String prayerTimes = "/prayerTimes";
+  static const String qibla = "/qibla";
+  static const String tasbeeh = "/tasbeeh";
+  static const String ritualsHub = "/ritualsHub";
+  static const String rite = "/rite";
+  static const String riteCounter = "/riteCounter";
 
   static const String more = "/more";
   static const String profile = "/more/profile";
@@ -99,6 +109,20 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const NotificationsScreen());
       case Routes.prayerTimes:
         return MaterialPageRoute(builder: (_) => const PrayerTimesScreen());
+      case Routes.qibla:
+        return MaterialPageRoute(builder: (_) => const QiblaScreen());
+      case Routes.tasbeeh:
+        return MaterialPageRoute(builder: (_) => const TasbeehScreen());
+      case Routes.ritualsHub:
+        return MaterialPageRoute(builder: (_) => const RitualsHubScreen());
+      case Routes.rite:
+        final index = settings.arguments as int? ?? 0;
+        return MaterialPageRoute(builder: (_) => RiteScreen(index: index));
+      case Routes.riteCounter:
+        final counterIndex = settings.arguments as int? ?? 3;
+        return MaterialPageRoute(
+          builder: (_) => RiteCounterScreen(index: counterIndex),
+        );
       default:
         return unDefinedRoute();
     }

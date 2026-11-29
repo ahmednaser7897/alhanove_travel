@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/app_assets.dart';
 import '../../../../core/app_colors.dart';
+import '../../../../core/app_router.dart';
 import '../../../../core/constants.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/extensions.dart';
@@ -36,9 +37,6 @@ class _PrayerTimesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backGround,
-      extendBodyBehindAppBar: true,
-      appBar: CustomAppBar(title: 'Prayer times'.tr()),
       body: BlocBuilder<PrayerTimesCubit, PrayerTimesState>(
         builder: (context, state) {
           if (state is PrayerTimesLoaded) {
@@ -77,87 +75,89 @@ class _PrayerTimesContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isAr = context.locale.languageCode == 'ar';
-    final double topInset = MediaQuery.paddingOf(context).top;
    
     return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          5.w,
-          topInset+0.5.h ,
-          5.w,
-          0.w,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              DateTimeFormatHelper.hijriFull(day.now, isArabic: isAr),
-              style: AppTextStyle.headline.copyWith(
-                fontFamily: Constants.amiriFont,
-                color: AppColors.textMain,
-                fontSize: 20.9.sp,
-                fontWeight: FontWeight.w700,
-                height: 1.3,
-              ),
+      child: Column(
+        children: [ 
+          CustomAppBar(title: 'Prayer times'.tr()),
+          Padding(
+            padding:EdgeInsets.symmetric(
+              horizontal:  5.w,
             ),
-            Text(
-              DateTimeFormatHelper.gregorian(day.now, isArabic: isAr),
-              style: AppTextStyle.body.copyWith(
-                color: AppColors.textSecondary,
-                fontSize: 11.3.sp,
-              ),
-            ),
-            SizedBox(height: 2.h),
-            NextPrayerCard(day: day, city: 'Cairo'.tr()),
-            SizedBox(height: 2.h),
-            PrayerListCard(day: day),
-            SizedBox(height: 2.h),
-            Row(
+            child: Column(
               children: [
-                Expanded(
-                  child: EmblemTile(
-                    title: 'Qibla direction'.tr(),
-                    subtitle: 'Live compass'.tr(),
-                    emblem: AppAssets.emblemQibla,
-                    placement: _qiblaPlacement,
-                    width: 43.2.w,
-                    height: 35.9.w,
-                    radius: 6.4.w,
-                    titleSize: 13.9.sp,
-                    fillOpacity: 0.82,
-                    borderColor: AppColors.white.withValues(alpha: 0.92),
+                Text(
+                  DateTimeFormatHelper.hijriFull(day.now, isArabic: isAr),
+                  style: AppTextStyle.headline.copyWith(
+                    fontFamily: Constants.amiriFont,
+                    color: AppColors.textMain,
+                    fontSize: 20.9.sp,
+                    fontWeight: FontWeight.w700,
+                    height: 1.3,
                   ),
                 ),
-                SizedBox(width: 2.7.w),
-                Expanded(
-                  child: EmblemTile(
-                    title: 'After-prayer azkar'.tr(),
-                    subtitle: 'Tasbeeh and praise'.tr(),
-                    emblem: AppAssets.emblemTasbeeh,
-                    placement: _azkarPlacement,
-                    width: 43.2.w,
-                    height: 35.9.w,
-                    radius: 6.4.w,
-                    titleSize: 13.9.sp,
-                    fillOpacity: 0.82,
-                    borderColor: AppColors.white.withValues(alpha: 0.92),
+                Text(
+                  DateTimeFormatHelper.gregorian(day.now, isArabic: isAr),
+                  style: AppTextStyle.body.copyWith(
+                    color: AppColors.textSecondary,
+                    fontSize: 11.3.sp,
                   ),
                 ),
+                SizedBox(height: 2.h),
+                NextPrayerCard(day: day, city: 'Cairo'.tr()),
+                SizedBox(height: 2.h),
+                PrayerListCard(day: day),
+                SizedBox(height: 2.h),
+                Row(
+                  children: [
+                    Expanded(
+                      child: EmblemTile(
+                        title: 'Qibla direction'.tr(),
+                        subtitle: 'Live compass'.tr(),
+                        emblem: AppAssets.emblemQibla,
+                        placement: _qiblaPlacement,
+                        width: 43.2.w,
+                        height: 35.9.w,
+                        radius: 6.4.w,
+                        titleSize: 13.9.sp,
+                        fillOpacity: 0.82,
+                        borderColor: AppColors.white.withValues(alpha: 0.92),
+                        onTap: () => Navigator.pushNamed(context, Routes.qibla),
+                      ),
+                    ),
+                    SizedBox(width: 2.7.w),
+                    Expanded(
+                      child: EmblemTile(
+                        title: 'After-prayer azkar'.tr(),
+                        subtitle: 'Tasbeeh and praise'.tr(),
+                        emblem: AppAssets.emblemTasbeeh,
+                        placement: _azkarPlacement,
+                        width: 43.2.w,
+                        height: 35.9.w,
+                        radius: 6.4.w,
+                        titleSize: 13.9.sp,
+                        fillOpacity: 0.82,
+                        borderColor: AppColors.white.withValues(alpha: 0.92),
+                        onTap: () => Navigator.pushNamed(context, Routes.tasbeeh),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  'Prayer times calculation note'.tr(),
+                  textAlign: TextAlign.center,
+                  style: AppTextStyle.body.copyWith(
+                    color: AppColors.textSecondary,
+                    fontSize: 10.sp,
+                    height: 1.6,
+                  ),
+                ),
+               SizedBox(height: 4.h),
               ],
             ),
-            SizedBox(height: 2.h),
-            Text(
-              'Prayer times calculation note'.tr(),
-              textAlign: TextAlign.center,
-              style: AppTextStyle.body.copyWith(
-                color: AppColors.textSecondary,
-                fontSize: 10.sp,
-                height: 1.6,
-              ),
-            ),
-           SizedBox(height: 4.h),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

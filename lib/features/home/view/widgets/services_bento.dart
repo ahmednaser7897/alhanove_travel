@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/app_assets.dart';
+import '../../../../core/app_router.dart';
 import '../../../../core/extensions.dart';
 import '../../../componnents/emblem_tile.dart';
 
@@ -54,6 +55,7 @@ class ServicesBento extends StatelessWidget {
                 EmblemTile(
                   title: 'Qibla'.tr(),
                   emblem: AppAssets.emblemQiblaSmall,
+                  onTap: () => Navigator.pushNamed(context, Routes.qibla),
                   placement: _smallPlacement,
                   width: smallWidth,
                   height: smallHeight,
@@ -62,6 +64,7 @@ class ServicesBento extends StatelessWidget {
                 EmblemTile(
                   title: 'Tasbeeh'.tr(),
                   emblem: AppAssets.emblemTasbeehSmall,
+                  onTap: () => Navigator.pushNamed(context, Routes.tasbeeh),
                   placement: _tasbeehPlacement,
                   width: smallWidth,
                   height: smallHeight,
