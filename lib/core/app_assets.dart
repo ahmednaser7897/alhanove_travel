@@ -88,6 +88,12 @@ class AppAssets {
   static const String riteNahr = '${imagesPath}rite_nahr.jpg';
   static const String riteTashreeq = '${imagesPath}rite_tashreeq.jpg';
 
+  // bottom nav
+  static const String navHome = '${iconsPath}nav_home.svg';
+  static const String navSearch = '${iconsPath}nav_search.svg';
+  static const String navHelp = '${iconsPath}nav_help.svg';
+  static const String siren = '${iconsPath}siren.svg';
+
   /// example to how make assets aware of app brightness
   // static const String get homeHeaderBg =>
   //     MyApp.isDark ? '${imagesPath}updateprofile.png' : '${imagesPath}background2.png';

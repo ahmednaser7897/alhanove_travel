@@ -55,10 +55,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: 'Qibla'.tr()),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: 5.w,
         
-        ),
         child: StreamBuilder<CompassEvent>(
           stream: FlutterCompass.events,
           builder: (context, snapshot) {
@@ -71,52 +68,57 @@ class _QiblaScreenState extends State<QiblaScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Qibla direction'.tr(),
-                      style: AppTextStyle.headline.copyWith(
-                        color: AppColors.textMain,
-                        fontSize: 24.3.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      'Point the top of your phone until the pointer meets the crescent'
-                          .tr(),
-                      style: AppTextStyle.body.copyWith(
-                        color: AppColors.textSecondary,
-                        fontSize: 12.2.sp,
-                      ),
-                    ),
-                    SizedBox(height: 4.w),
-                    Container(
-                      height: 8.6.w,
-                      padding: EdgeInsets.symmetric(horizontal: 3.6.w),
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(4.3.w),
-                        border: Border.all(
-                          color: AppColors.white.withValues(alpha: 0.85),
+                Padding(
+                 padding: EdgeInsets.symmetric(
+          horizontal: 5.w,
+        ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Qibla direction'.tr(),
+                        style: AppTextStyle.headline.copyWith(
+                          color: AppColors.textMain,
+                          fontSize: 24.3.sp,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SvgPicture.asset(AppAssets.mapPin, height: 3.w),
-                          SizedBox(width: 1.8.w),
-                          Text(
-                            'Your location · {}'.tr(args: [_city]),
-                            style: AppTextStyle.body.copyWith(
-                              color: AppColors.textSecondary,
-                              fontSize: 11.3.sp,
-                            ),
-                          ),
-                        ],
+                      Text(
+                        'Point the top of your phone until the pointer meets the crescent'
+                            .tr(),
+                        style: AppTextStyle.body.copyWith(
+                          color: AppColors.textSecondary,
+                          fontSize: 12.2.sp,
+                        ),
                       ),
-                    ),
-                  ],
+                      SizedBox(height: 4.w),
+                      Container(
+                        height: 8.6.w,
+                        padding: EdgeInsets.symmetric(horizontal: 3.6.w),
+                        decoration: BoxDecoration(
+                          color: AppColors.white.withValues(alpha: 0.55),
+                          borderRadius: BorderRadius.circular(4.3.w),
+                          border: Border.all(
+                            color: AppColors.white.withValues(alpha: 0.85),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SvgPicture.asset(AppAssets.mapPin, height: 3.w),
+                            SizedBox(width: 1.8.w),
+                            Text(
+                              'Your location · {}'.tr(args: [_city]),
+                              style: AppTextStyle.body.copyWith(
+                                color: AppColors.textSecondary,
+                                fontSize: 11.3.sp,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(height: 2.h),
       
@@ -157,7 +159,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                           FlutterCompass.events == null ||
                           snapshot.hasError)
                 Padding(
-                  padding:  EdgeInsets.symmetric(horizontal: 10.w),
+                  padding:  EdgeInsets.symmetric(horizontal: 15.w),
                   child: _status(heading == null, facing, turn),
                 ),
               ],
@@ -173,6 +175,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
     if (facing) {
       return Container(
         height: 8.2.w,
+        alignment: AlignmentDirectional.center,
         padding: EdgeInsets.symmetric(horizontal: 3.6.w),
         decoration: BoxDecoration(
           gradient: const LinearGradient(

@@ -80,7 +80,8 @@ class HomeScreen extends StatelessWidget {
                       title: 'Umrah for your family in Ramadan'.tr(),
                       programs: HomeProgramModel.umrahPrograms,
                     ),
-                    SizedBox(height: 6.w),
+                    // Room for the floating nav bar (included in the bottom padding).
+                    SizedBox(height: 6.w + MediaQuery.paddingOf(context).bottom),
                   ],
                 ),
               ),

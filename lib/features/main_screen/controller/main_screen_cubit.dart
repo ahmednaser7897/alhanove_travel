@@ -4,7 +4,6 @@ import 'package:alhanove_travel/core/app_assets.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../home/view/screens/home_screen.dart';
-import '../../more/view/screens/more_screen.dart';
 
 import 'main_screen_state.dart';
 
@@ -12,17 +11,17 @@ import 'main_screen_state.dart';
 class MainScreenCubit extends Cubit<MainScreenState> {
   List<Widget> screens = [
     const HomeScreen(),
-     Container(),
-     Container(),
-    const MoreScreen(),
+    Container(),
+    Container(),
   ];
-  List<String> titles = ["Home", "Offers", "Packages", "More"];
+  List<String> titles = ["Home", "Explore", "Help"];
   List<String> logos = [
-    AppAssets.home,
-    AppAssets.offer,
-    AppAssets.packag,
-    AppAssets.more,
+    AppAssets.navHome,
+    AppAssets.navSearch,
+    AppAssets.navHelp,
   ];
+  // Icon heights from Figma, in `.w` units.
+  List<double> logoHeights = [4.3, 4.9, 4.4];
 
   int index = 0;
   MainScreenCubit() : super(MainScreenInitState());
